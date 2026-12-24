@@ -1,0 +1,218 @@
+@prefix :     <http://www.example.org/food_donation.owl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.example.org/food_donation.owl> a owl:Ontology ;
+    rdfs:comment "Intelligent Food Waste & Donation Management ontology" .
+
+#################### CLASSES ####################
+:Food a owl:Class .
+:CookedFood   a owl:Class ; rdfs:subClassOf :Food .
+:BakeryItem   a owl:Class ; rdfs:subClassOf :Food .
+:DairyProduct a owl:Class ; rdfs:subClassOf :Food .
+:RawFood      a owl:Class ; rdfs:subClassOf :Food .
+:Fruit        a owl:Class ; rdfs:subClassOf :RawFood .
+:Vegetable    a owl:Class ; rdfs:subClassOf :RawFood .
+:PackagedFood a owl:Class ; rdfs:subClassOf :Food .
+
+:FoodCategory  a owl:Class .
+:FoodCondition a owl:Class .
+:Perishability a owl:Class .
+:DietaryTag    a owl:Class .
+
+:Stakeholder     a owl:Class .
+:Donor           a owl:Class ; rdfs:subClassOf :Stakeholder .
+:FoodBusiness    a owl:Class ; rdfs:subClassOf :Donor .
+:Restaurant      a owl:Class ; rdfs:subClassOf :FoodBusiness .
+:BakeryShop      a owl:Class ; rdfs:subClassOf :FoodBusiness .
+:Hotel           a owl:Class ; rdfs:subClassOf :FoodBusiness .
+:EventHall       a owl:Class ; rdfs:subClassOf :Donor .
+:IndividualDonor a owl:Class ; rdfs:subClassOf :Donor .
+:Receiver        a owl:Class ; rdfs:subClassOf :Stakeholder .
+:NGO             a owl:Class ; rdfs:subClassOf :Receiver .
+:Orphanage       a owl:Class ; rdfs:subClassOf :Receiver .
+:OldAgeHome      a owl:Class ; rdfs:subClassOf :Receiver .
+:Shelter         a owl:Class ; rdfs:subClassOf :Receiver .
+
+:Location a owl:Class .
+:City     a owl:Class ; rdfs:subClassOf :Location .
+:Area     a owl:Class ; rdfs:subClassOf :Location .
+
+:Donation         a owl:Class .
+:EligibleDonation a owl:Class ; rdfs:subClassOf :Donation .
+:UrgentDonation   a owl:Class ; rdfs:subClassOf :EligibleDonation .
+:RejectedDonation a owl:Class ; rdfs:subClassOf :Donation .
+
+:DeliveryVehicle a owl:Class .
+:Bike            a owl:Class ; rdfs:subClassOf :DeliveryVehicle .
+:Van             a owl:Class ; rdfs:subClassOf :DeliveryVehicle .
+:RefrigeratedVan a owl:Class ; rdfs:subClassOf :DeliveryVehicle ,
+    [ a owl:Restriction ; owl:onProperty :isRefrigerated ; owl:hasValue true ] .
+
+:SoftwareAgent    a owl:Class .
+:RestaurantAgent  a owl:Class ; rdfs:subClassOf :SoftwareAgent .
+:DonorAgent       a owl:Class ; rdfs:subClassOf :SoftwareAgent .
+:NGOAgent         a owl:Class ; rdfs:subClassOf :SoftwareAgent .
+:DeliveryAgent    a owl:Class ; rdfs:subClassOf :SoftwareAgent .
+:FoodQualityAgent a owl:Class ; rdfs:subClassOf :SoftwareAgent .
+
+#################### DISJOINTS ####################
+[ a owl:AllDisjointClasses ; owl:members ( :CookedFood :BakeryItem :DairyProduct :RawFood :PackagedFood ) ] .
+[ a owl:AllDisjointClasses ; owl:members ( :Restaurant :BakeryShop :Hotel ) ] .
+[ a owl:AllDisjointClasses ; owl:members ( :NGO :Orphanage :OldAgeHome :Shelter ) ] .
+[ a owl:AllDisjointClasses ; owl:members ( :Bike :Van :RefrigeratedVan ) ] .
+[ a owl:AllDisjointClasses ; owl:members ( :Food :Stakeholder :Location :Donation :DeliveryVehicle :SoftwareAgent ) ] .
+:Donor owl:disjointWith :Receiver .
+:EligibleDonation owl:disjointWith :RejectedDonation .
+
+#################### OBJECT PROPERTIES ####################
+:hasCategory      a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Food ; rdfs:range :FoodCategory .
+:hasCondition     a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Food ; rdfs:range :FoodCondition .
+:hasPerishability a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Food ; rdfs:range :Perishability .
+:hasDietaryTag    a owl:ObjectProperty ; rdfs:domain :Food ; rdfs:range :DietaryTag .
+:locatedIn        a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Stakeholder ; rdfs:range :Area .
+:partOf           a owl:ObjectProperty ; rdfs:domain :Area ; rdfs:range :City .
+:donates          a owl:ObjectProperty ; rdfs:domain :Donor ; rdfs:range :Donation .
+:donatedBy        a owl:ObjectProperty, owl:FunctionalProperty ; owl:inverseOf :donates ;
+                  rdfs:domain :Donation ; rdfs:range :Donor .
+:containsFood     a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Donation ; rdfs:range :Food .
+:requiresCategory a owl:ObjectProperty ; rdfs:domain :Receiver ; rdfs:range :FoodCategory .
+:avoidsDietaryTag a owl:ObjectProperty ; rdfs:domain :Receiver ; rdfs:range :DietaryTag .
+:candidateReceiver a owl:ObjectProperty ; rdfs:domain :Donation ; rdfs:range :Receiver .
+:notSuitableFor   a owl:ObjectProperty ; rdfs:domain :Donation ; rdfs:range :Receiver .
+:assignedTo       a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Donation ; rdfs:range :Receiver .
+:suitableVehicle  a owl:ObjectProperty ; rdfs:domain :Donation ; rdfs:range :DeliveryVehicle .
+:deliveredBy      a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :Donation ; rdfs:range :DeliveryVehicle .
+:represents       a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :SoftwareAgent ; rdfs:range :Stakeholder .
+:drives           a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain :DeliveryAgent ; rdfs:range :DeliveryVehicle .
+
+#################### DATA PROPERTIES ####################
+:quantityKg         a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Food ; rdfs:range xsd:decimal .
+:servings           a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Food ; rdfs:range xsd:integer .
+:hoursUntilExpiry   a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Food ; rdfs:range xsd:integer .
+:capacityServings   a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Receiver ; rdfs:range xsd:integer .
+:capacityKg         a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :DeliveryVehicle ; rdfs:range xsd:decimal .
+:isRefrigerated     a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :DeliveryVehicle ; rdfs:range xsd:boolean .
+:needsRefrigeration a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain :Donation ; rdfs:range xsd:boolean .
+:contactNumber      a owl:DatatypeProperty ; rdfs:domain :Stakeholder ; rdfs:range xsd:string .
+
+#################### VALUE PARTITIONS ####################
+:FoodCategory  owl:equivalentClass [ a owl:Class ; owl:oneOf ( :Cat_Cooked :Cat_Bakery :Cat_Dairy :Cat_Raw :Cat_Packaged ) ] .
+:FoodCondition owl:equivalentClass [ a owl:Class ; owl:oneOf ( :Safe :NearExpiry :Expired ) ] .
+:Perishability owl:equivalentClass [ a owl:Class ; owl:oneOf ( :HighlyPerishable :Perishable :NonPerishable ) ] .
+
+:Cat_Cooked a owl:NamedIndividual, :FoodCategory .   :Cat_Bakery a owl:NamedIndividual, :FoodCategory .
+:Cat_Dairy  a owl:NamedIndividual, :FoodCategory .   :Cat_Raw    a owl:NamedIndividual, :FoodCategory .
+:Cat_Packaged a owl:NamedIndividual, :FoodCategory .
+:Safe a owl:NamedIndividual, :FoodCondition .  :NearExpiry a owl:NamedIndividual, :FoodCondition .
+:Expired a owl:NamedIndividual, :FoodCondition .
+:HighlyPerishable a owl:NamedIndividual, :Perishability .  :Perishable a owl:NamedIndividual, :Perishability .
+:NonPerishable a owl:NamedIndividual, :Perishability .
+:Halal a owl:NamedIndividual, :DietaryTag .  :Vegetarian a owl:NamedIndividual, :DietaryTag .
+:ContainsNuts a owl:NamedIndividual, :DietaryTag .  :HighSugar a owl:NamedIndividual, :DietaryTag .
+:SugarFree a owl:NamedIndividual, :DietaryTag .
+
+[ a owl:AllDifferent ; owl:distinctMembers ( :Cat_Cooked :Cat_Bakery :Cat_Dairy :Cat_Raw :Cat_Packaged ) ] .
+[ a owl:AllDifferent ; owl:distinctMembers ( :Safe :NearExpiry :Expired ) ] .
+[ a owl:AllDifferent ; owl:distinctMembers ( :HighlyPerishable :Perishable :NonPerishable ) ] .
+[ a owl:AllDifferent ; owl:distinctMembers ( :Halal :Vegetarian :ContainsNuts :HighSugar :SugarFree ) ] .
+
+#################### RESTRICTIONS ####################
+:CookedFood rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasCategory ; owl:hasValue :Cat_Cooked ] ,
+                            [ a owl:Restriction ; owl:onProperty :hasPerishability ; owl:hasValue :HighlyPerishable ] .
+:BakeryItem rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasCategory ; owl:hasValue :Cat_Bakery ] ,
+                            [ a owl:Restriction ; owl:onProperty :hasPerishability ; owl:hasValue :Perishable ] .
+:DairyProduct rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasCategory ; owl:hasValue :Cat_Dairy ] ,
+                              [ a owl:Restriction ; owl:onProperty :hasPerishability ; owl:hasValue :HighlyPerishable ] .
+:RawFood rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasCategory ; owl:hasValue :Cat_Raw ] ,
+                         [ a owl:Restriction ; owl:onProperty :hasPerishability ; owl:hasValue :Perishable ] .
+:PackagedFood rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :hasCategory ; owl:hasValue :Cat_Packaged ] ,
+                              [ a owl:Restriction ; owl:onProperty :hasPerishability ; owl:hasValue :NonPerishable ] .
+:Receiver rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :requiresCategory ; owl:someValuesFrom :FoodCategory ] .
+:Donation rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :containsFood ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass :Food ] .
+
+#################### DEFINED CLASSES (auto-classified) ####################
+:SafeFood a owl:Class ; owl:equivalentClass [ owl:intersectionOf ( :Food
+    [ a owl:Restriction ; owl:onProperty :hasCondition ; owl:hasValue :Safe ] ) ] .
+:NearExpiryFood a owl:Class ; owl:equivalentClass [ owl:intersectionOf ( :Food
+    [ a owl:Restriction ; owl:onProperty :hasCondition ; owl:hasValue :NearExpiry ] ) ] .
+:ExpiredFood a owl:Class ; owl:equivalentClass [ owl:intersectionOf ( :Food
+    [ a owl:Restriction ; owl:onProperty :hasCondition ; owl:hasValue :Expired ] ) ] .
+:HalalFood a owl:Class ; owl:equivalentClass [ owl:intersectionOf ( :Food
+    [ a owl:Restriction ; owl:onProperty :hasDietaryTag ; owl:hasValue :Halal ] ) ] .
+:ActiveDonor a owl:Class ; owl:equivalentClass [ owl:intersectionOf ( :Donor
+    [ a owl:Restriction ; owl:onProperty :donates ; owl:someValuesFrom :Donation ] ) ] .
+:CookedFoodReceiver a owl:Class ; owl:equivalentClass [ owl:intersectionOf ( :Receiver
+    [ a owl:Restriction ; owl:onProperty :requiresCategory ; owl:hasValue :Cat_Cooked ] ) ] .
+
+#################### LOCATIONS ####################
+:Lahore a owl:NamedIndividual, :City .
+:Gulberg a owl:NamedIndividual, :Area ; :partOf :Lahore .
+:DHA a owl:NamedIndividual, :Area ; :partOf :Lahore .
+:Johar_Town a owl:NamedIndividual, :Area ; :partOf :Lahore .
+:Model_Town a owl:NamedIndividual, :Area ; :partOf :Lahore .
+[ a owl:AllDifferent ; owl:distinctMembers ( :Gulberg :DHA :Johar_Town :Model_Town ) ] .
+
+#################### DONORS ####################
+:Lahori_Karahi_House a owl:NamedIndividual, :Restaurant ; :locatedIn :Gulberg .
+:Gulberg_Bakers      a owl:NamedIndividual, :BakeryShop ; :locatedIn :Gulberg .
+:Grand_Royal_Hotel   a owl:NamedIndividual, :Hotel ; :locatedIn :DHA .
+:Jasmine_Marquee     a owl:NamedIndividual, :EventHall ; :locatedIn :Johar_Town .
+:Ali_Household       a owl:NamedIndividual, :IndividualDonor ; :locatedIn :Model_Town .
+
+#################### RECEIVERS ####################
+:Roshni_Welfare_NGO a owl:NamedIndividual, :NGO ; :locatedIn :Gulberg ;
+    :requiresCategory :Cat_Cooked, :Cat_Bakery ; :capacityServings 200 .
+:Bachon_Ka_Ghar_Orphanage a owl:NamedIndividual, :Orphanage ; :locatedIn :Gulberg ;
+    :requiresCategory :Cat_Bakery, :Cat_Dairy, :Cat_Cooked ; :avoidsDietaryTag :ContainsNuts ; :capacityServings 80 .
+:Sukoon_Old_Age_Home a owl:NamedIndividual, :OldAgeHome ; :locatedIn :DHA ;
+    :requiresCategory :Cat_Dairy, :Cat_Packaged ; :avoidsDietaryTag :HighSugar ; :capacityServings 60 .
+:Panah_Shelter a owl:NamedIndividual, :Shelter ; :locatedIn :Johar_Town ;
+    :requiresCategory :Cat_Cooked, :Cat_Raw ; :capacityServings 150 .
+:Sahara_Food_Bank_NGO a owl:NamedIndividual, :NGO ; :locatedIn :Model_Town ;
+    :requiresCategory :Cat_Raw, :Cat_Packaged ; :capacityServings 300 .
+
+#################### FOODS ####################
+:Food_Biryani_01 a owl:NamedIndividual, :CookedFood ; :quantityKg 15.0 ; :servings 60 ; :hoursUntilExpiry 6 ; :hasDietaryTag :Halal .
+:Food_Daal_02 a owl:NamedIndividual, :CookedFood ; :quantityKg 8.0 ; :servings 40 ; :hoursUntilExpiry 2 ; :hasDietaryTag :Halal, :Vegetarian .
+:Food_Bread_03 a owl:NamedIndividual, :BakeryItem ; :quantityKg 5.0 ; :servings 25 ; :hoursUntilExpiry 20 ; :hasDietaryTag :Vegetarian .
+:Food_Cake_04 a owl:NamedIndividual, :BakeryItem ; :quantityKg 3.0 ; :servings 15 ; :hoursUntilExpiry -2 ; :hasDietaryTag :HighSugar .
+:Food_Milk_05 a owl:NamedIndividual, :DairyProduct ; :quantityKg 20.0 ; :servings 80 ; :hoursUntilExpiry 10 ; :hasDietaryTag :Halal, :Vegetarian .
+:Food_Apples_06 a owl:NamedIndividual, :Fruit ; :quantityKg 25.0 ; :servings 100 ; :hoursUntilExpiry 72 ; :hasDietaryTag :Vegetarian .
+:Food_Biscuits_07 a owl:NamedIndividual, :PackagedFood ; :quantityKg 10.0 ; :servings 50 ; :hoursUntilExpiry 720 ; :hasDietaryTag :SugarFree .
+:Food_Pastry_08 a owl:NamedIndividual, :BakeryItem ; :quantityKg 4.0 ; :servings 20 ; :hoursUntilExpiry 10 ; :hasDietaryTag :ContainsNuts, :HighSugar .
+
+#################### DONATIONS ####################
+:Donation_001 a owl:NamedIndividual, :Donation ; :containsFood :Food_Biryani_01 ; :donatedBy :Lahori_Karahi_House .
+:Donation_002 a owl:NamedIndividual, :Donation ; :containsFood :Food_Daal_02 ; :donatedBy :Jasmine_Marquee .
+:Donation_003 a owl:NamedIndividual, :Donation ; :containsFood :Food_Bread_03 ; :donatedBy :Gulberg_Bakers .
+:Donation_004 a owl:NamedIndividual, :Donation ; :containsFood :Food_Cake_04 ; :donatedBy :Gulberg_Bakers .
+:Donation_005 a owl:NamedIndividual, :Donation ; :containsFood :Food_Milk_05 ; :donatedBy :Grand_Royal_Hotel .
+:Donation_006 a owl:NamedIndividual, :Donation ; :containsFood :Food_Apples_06 ; :donatedBy :Ali_Household .
+:Donation_007 a owl:NamedIndividual, :Donation ; :containsFood :Food_Biscuits_07 ; :donatedBy :Grand_Royal_Hotel .
+:Donation_008 a owl:NamedIndividual, :Donation ; :containsFood :Food_Pastry_08 ; :donatedBy :Gulberg_Bakers .
+
+#################### VEHICLES ####################
+:Bike_01 a owl:NamedIndividual, :Bike ; :capacityKg 15.0 ; :isRefrigerated false .
+:Bike_02 a owl:NamedIndividual, :Bike ; :capacityKg 15.0 ; :isRefrigerated false .
+:Van_01 a owl:NamedIndividual, :Van ; :capacityKg 100.0 ; :isRefrigerated false .
+:RefVan_01 a owl:NamedIndividual, :RefrigeratedVan ; :capacityKg 80.0 ; :isRefrigerated true .
+
+#################### SOFTWARE AGENTS ####################
+:Agent_Restaurant_Karahi a owl:NamedIndividual, :RestaurantAgent ; :represents :Lahori_Karahi_House .
+:Agent_Restaurant_Bakers a owl:NamedIndividual, :RestaurantAgent ; :represents :Gulberg_Bakers .
+:Agent_Restaurant_Hotel  a owl:NamedIndividual, :RestaurantAgent ; :represents :Grand_Royal_Hotel .
+:Agent_Donor_Marquee     a owl:NamedIndividual, :DonorAgent ; :represents :Jasmine_Marquee .
+:Agent_Donor_Household   a owl:NamedIndividual, :DonorAgent ; :represents :Ali_Household .
+:Agent_NGO_Roshni  a owl:NamedIndividual, :NGOAgent ; :represents :Roshni_Welfare_NGO .
+:Agent_NGO_Bachon  a owl:NamedIndividual, :NGOAgent ; :represents :Bachon_Ka_Ghar_Orphanage .
+:Agent_NGO_Sukoon  a owl:NamedIndividual, :NGOAgent ; :represents :Sukoon_Old_Age_Home .
+:Agent_NGO_Panah   a owl:NamedIndividual, :NGOAgent ; :represents :Panah_Shelter .
+:Agent_NGO_Sahara  a owl:NamedIndividual, :NGOAgent ; :represents :Sahara_Food_Bank_NGO .
+:Agent_Delivery_1  a owl:NamedIndividual, :DeliveryAgent ; :drives :Bike_01 .
+:Agent_Delivery_2  a owl:NamedIndividual, :DeliveryAgent ; :drives :Van_01 .
+:Agent_Delivery_3  a owl:NamedIndividual, :DeliveryAgent ; :drives :RefVan_01 .
+:Agent_FoodQuality a owl:NamedIndividual, :FoodQualityAgent .

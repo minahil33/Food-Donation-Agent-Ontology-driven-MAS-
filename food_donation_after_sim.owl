@@ -1,0 +1,2318 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.example.org/food_donation.owl"
+         xmlns="http://www.example.org/food_donation.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+         xmlns:swrl2="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#">
+
+<owl:Ontology rdf:about="http://www.example.org/food_donation.owl">
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Intelligent Food Waste &amp; Donation Management ontology</rdfs:comment>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="#assignedTo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#Receiver"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#avoidsDietaryTag">
+  <rdfs:domain rdf:resource="#Receiver"/>
+  <rdfs:range rdf:resource="#DietaryTag"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#candidateReceiver">
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#Receiver"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#containsFood">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#Food"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#deliveredBy">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#DeliveryVehicle"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#donatedBy">
+  <owl:inverseOf rdf:resource="#donates"/>
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#Donor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#donates">
+  <rdfs:domain rdf:resource="#Donor"/>
+  <rdfs:range rdf:resource="#Donation"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#drives">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DeliveryAgent"/>
+  <rdfs:range rdf:resource="#DeliveryVehicle"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCategory">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="#FoodCategory"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasCondition">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="#FoodCondition"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasDietaryTag">
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="#DietaryTag"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasPerishability">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="#Perishability"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#locatedIn">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Stakeholder"/>
+  <rdfs:range rdf:resource="#Area"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#notSuitableFor">
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#Receiver"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#partOf">
+  <rdfs:domain rdf:resource="#Area"/>
+  <rdfs:range rdf:resource="#City"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#represents">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#SoftwareAgent"/>
+  <rdfs:range rdf:resource="#Stakeholder"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresCategory">
+  <rdfs:domain rdf:resource="#Receiver"/>
+  <rdfs:range rdf:resource="#FoodCategory"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#suitableVehicle">
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="#DeliveryVehicle"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#capacityKg">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DeliveryVehicle"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#capacityServings">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Receiver"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#contactNumber">
+  <rdfs:domain rdf:resource="#Stakeholder"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hoursUntilExpiry">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#isRefrigerated">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#DeliveryVehicle"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#needsRefrigeration">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Donation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#quantityKg">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#servings">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Food"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:AnnotationProperty rdf:about="http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled"/>
+
+<owl:Class rdf:about="#Donation">
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#containsFood"/>
+      <owl:onClass rdf:resource="#Food"/>
+      <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Receiver">
+  <rdfs:subClassOf rdf:resource="#Stakeholder"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#requiresCategory"/>
+      <owl:someValuesFrom rdf:resource="#FoodCategory"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#DietaryTag"/>
+
+<owl:Class rdf:about="#Food"/>
+
+<owl:Class rdf:about="#DeliveryVehicle"/>
+
+<owl:Class rdf:about="#Donor">
+  <rdfs:subClassOf rdf:resource="#Stakeholder"/>
+  <owl:disjointWith rdf:resource="#Receiver"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DeliveryAgent">
+  <rdfs:subClassOf rdf:resource="#SoftwareAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FoodCategory">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:oneOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Cat_Bakery"/>
+        <rdf:Description rdf:about="#Cat_Cooked"/>
+        <rdf:Description rdf:about="#Cat_Dairy"/>
+        <rdf:Description rdf:about="#Cat_Packaged"/>
+        <rdf:Description rdf:about="#Cat_Raw"/>
+      </owl:oneOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#FoodCondition">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:oneOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Expired"/>
+        <rdf:Description rdf:about="#NearExpiry"/>
+        <rdf:Description rdf:about="#Safe"/>
+      </owl:oneOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#Perishability">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:oneOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#HighlyPerishable"/>
+        <rdf:Description rdf:about="#NonPerishable"/>
+        <rdf:Description rdf:about="#Perishable"/>
+      </owl:oneOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#Stakeholder"/>
+
+<owl:Class rdf:about="#Area">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#City">
+  <rdfs:subClassOf rdf:resource="#Location"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SoftwareAgent"/>
+
+<owl:Class rdf:about="#ActiveDonor">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Donor"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#donates"/>
+          <owl:someValuesFrom rdf:resource="#Donation"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Donor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Location"/>
+
+<owl:Class rdf:about="#BakeryItem">
+  <rdfs:subClassOf rdf:resource="#Food"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCategory"/>
+      <owl:hasValue rdf:resource="#Cat_Bakery"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasPerishability"/>
+      <owl:hasValue rdf:resource="#Perishable"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#BakeryShop">
+  <rdfs:subClassOf rdf:resource="#FoodBusiness"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FoodBusiness">
+  <rdfs:subClassOf rdf:resource="#Donor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Bike">
+  <rdfs:subClassOf rdf:resource="#DeliveryVehicle"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CookedFood">
+  <rdfs:subClassOf rdf:resource="#Food"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCategory"/>
+      <owl:hasValue rdf:resource="#Cat_Cooked"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasPerishability"/>
+      <owl:hasValue rdf:resource="#HighlyPerishable"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#CookedFoodReceiver">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Receiver"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#requiresCategory"/>
+          <owl:hasValue rdf:resource="#Cat_Cooked"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Receiver"/>
+</owl:Class>
+
+<owl:Class rdf:about="#DairyProduct">
+  <rdfs:subClassOf rdf:resource="#Food"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCategory"/>
+      <owl:hasValue rdf:resource="#Cat_Dairy"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasPerishability"/>
+      <owl:hasValue rdf:resource="#HighlyPerishable"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#DonorAgent">
+  <rdfs:subClassOf rdf:resource="#SoftwareAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EligibleDonation">
+  <rdfs:subClassOf rdf:resource="#Donation"/>
+  <owl:disjointWith rdf:resource="#RejectedDonation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RejectedDonation">
+  <rdfs:subClassOf rdf:resource="#Donation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#EventHall">
+  <rdfs:subClassOf rdf:resource="#Donor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ExpiredFood">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Food"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCondition"/>
+          <owl:hasValue rdf:resource="#Expired"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Food"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FoodQualityAgent">
+  <rdfs:subClassOf rdf:resource="#SoftwareAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fruit">
+  <rdfs:subClassOf rdf:resource="#RawFood"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RawFood">
+  <rdfs:subClassOf rdf:resource="#Food"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCategory"/>
+      <owl:hasValue rdf:resource="#Cat_Raw"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasPerishability"/>
+      <owl:hasValue rdf:resource="#Perishable"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#HalalFood">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Food"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasDietaryTag"/>
+          <owl:hasValue rdf:resource="#Halal"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Food"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hotel">
+  <rdfs:subClassOf rdf:resource="#FoodBusiness"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IndividualDonor">
+  <rdfs:subClassOf rdf:resource="#Donor"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NGO">
+  <rdfs:subClassOf rdf:resource="#Receiver"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NGOAgent">
+  <rdfs:subClassOf rdf:resource="#SoftwareAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NearExpiryFood">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Food"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCondition"/>
+          <owl:hasValue rdf:resource="#NearExpiry"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Food"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OldAgeHome">
+  <rdfs:subClassOf rdf:resource="#Receiver"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Orphanage">
+  <rdfs:subClassOf rdf:resource="#Receiver"/>
+</owl:Class>
+
+<owl:Class rdf:about="#PackagedFood">
+  <rdfs:subClassOf rdf:resource="#Food"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasCategory"/>
+      <owl:hasValue rdf:resource="#Cat_Packaged"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#hasPerishability"/>
+      <owl:hasValue rdf:resource="#NonPerishable"/>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#RefrigeratedVan">
+  <rdfs:subClassOf rdf:resource="#DeliveryVehicle"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#isRefrigerated"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+</owl:Class>
+
+<owl:Class rdf:about="#Restaurant">
+  <rdfs:subClassOf rdf:resource="#FoodBusiness"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RestaurantAgent">
+  <rdfs:subClassOf rdf:resource="#SoftwareAgent"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SafeFood">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Food"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#hasCondition"/>
+          <owl:hasValue rdf:resource="#Safe"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf rdf:resource="#Food"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Shelter">
+  <rdfs:subClassOf rdf:resource="#Receiver"/>
+</owl:Class>
+
+<owl:Class rdf:about="#UrgentDonation">
+  <rdfs:subClassOf rdf:resource="#EligibleDonation"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Van">
+  <rdfs:subClassOf rdf:resource="#DeliveryVehicle"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Vegetable">
+  <rdfs:subClassOf rdf:resource="#RawFood"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Cat_Bakery">
+  <rdf:type rdf:resource="#FoodCategory"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Perishable">
+  <rdf:type rdf:resource="#Perishability"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cat_Cooked">
+  <rdf:type rdf:resource="#FoodCategory"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HighlyPerishable">
+  <rdf:type rdf:resource="#Perishability"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cat_Dairy">
+  <rdf:type rdf:resource="#FoodCategory"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Expired">
+  <rdf:type rdf:resource="#FoodCondition"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cat_Packaged">
+  <rdf:type rdf:resource="#FoodCategory"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Cat_Raw">
+  <rdf:type rdf:resource="#FoodCategory"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NearExpiry">
+  <rdf:type rdf:resource="#FoodCondition"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Safe">
+  <rdf:type rdf:resource="#FoodCondition"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Halal">
+  <rdf:type rdf:resource="#DietaryTag"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#NonPerishable">
+  <rdf:type rdf:resource="#Perishability"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Delivery_1">
+  <rdf:type rdf:resource="#DeliveryAgent"/>
+  <drives rdf:resource="#Bike_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bike_01">
+  <rdf:type rdf:resource="#Bike"/>
+  <capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</capacityKg>
+  <isRefrigerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isRefrigerated>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Delivery_2">
+  <rdf:type rdf:resource="#DeliveryAgent"/>
+  <drives rdf:resource="#Van_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Van_01">
+  <rdf:type rdf:resource="#Van"/>
+  <capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</capacityKg>
+  <isRefrigerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isRefrigerated>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Delivery_3">
+  <rdf:type rdf:resource="#DeliveryAgent"/>
+  <drives rdf:resource="#RefVan_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RefVan_01">
+  <rdf:type rdf:resource="#RefrigeratedVan"/>
+  <capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">80.0</capacityKg>
+  <isRefrigerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isRefrigerated>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Donor_Household">
+  <rdf:type rdf:resource="#DonorAgent"/>
+  <represents rdf:resource="#Ali_Household"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ali_Household">
+  <rdf:type rdf:resource="#IndividualDonor"/>
+  <locatedIn rdf:resource="#Model_Town"/>
+  <rdf:type rdf:resource="#ActiveDonor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Donor_Marquee">
+  <rdf:type rdf:resource="#DonorAgent"/>
+  <represents rdf:resource="#Jasmine_Marquee"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Jasmine_Marquee">
+  <rdf:type rdf:resource="#EventHall"/>
+  <locatedIn rdf:resource="#Johar_Town"/>
+  <rdf:type rdf:resource="#ActiveDonor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_FoodQuality">
+  <rdf:type rdf:resource="#FoodQualityAgent"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_NGO_Bachon">
+  <rdf:type rdf:resource="#NGOAgent"/>
+  <represents rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bachon_Ka_Ghar_Orphanage">
+  <rdf:type rdf:resource="#Orphanage"/>
+  <avoidsDietaryTag rdf:resource="#ContainsNuts"/>
+  <locatedIn rdf:resource="#Gulberg"/>
+  <requiresCategory rdf:resource="#Cat_Bakery"/>
+  <requiresCategory rdf:resource="#Cat_Cooked"/>
+  <requiresCategory rdf:resource="#Cat_Dairy"/>
+  <rdf:type rdf:resource="#CookedFoodReceiver"/>
+  <capacityServings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</capacityServings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_NGO_Panah">
+  <rdf:type rdf:resource="#NGOAgent"/>
+  <represents rdf:resource="#Panah_Shelter"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Panah_Shelter">
+  <rdf:type rdf:resource="#Shelter"/>
+  <locatedIn rdf:resource="#Johar_Town"/>
+  <requiresCategory rdf:resource="#Cat_Cooked"/>
+  <requiresCategory rdf:resource="#Cat_Raw"/>
+  <rdf:type rdf:resource="#CookedFoodReceiver"/>
+  <capacityServings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">150</capacityServings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_NGO_Roshni">
+  <rdf:type rdf:resource="#NGOAgent"/>
+  <represents rdf:resource="#Roshni_Welfare_NGO"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Roshni_Welfare_NGO">
+  <rdf:type rdf:resource="#NGO"/>
+  <locatedIn rdf:resource="#Gulberg"/>
+  <requiresCategory rdf:resource="#Cat_Bakery"/>
+  <requiresCategory rdf:resource="#Cat_Cooked"/>
+  <rdf:type rdf:resource="#CookedFoodReceiver"/>
+  <capacityServings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">200</capacityServings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_NGO_Sahara">
+  <rdf:type rdf:resource="#NGOAgent"/>
+  <represents rdf:resource="#Sahara_Food_Bank_NGO"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sahara_Food_Bank_NGO">
+  <rdf:type rdf:resource="#NGO"/>
+  <locatedIn rdf:resource="#Model_Town"/>
+  <requiresCategory rdf:resource="#Cat_Packaged"/>
+  <requiresCategory rdf:resource="#Cat_Raw"/>
+  <capacityServings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</capacityServings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_NGO_Sukoon">
+  <rdf:type rdf:resource="#NGOAgent"/>
+  <represents rdf:resource="#Sukoon_Old_Age_Home"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Sukoon_Old_Age_Home">
+  <rdf:type rdf:resource="#OldAgeHome"/>
+  <avoidsDietaryTag rdf:resource="#HighSugar"/>
+  <locatedIn rdf:resource="#DHA"/>
+  <requiresCategory rdf:resource="#Cat_Dairy"/>
+  <requiresCategory rdf:resource="#Cat_Packaged"/>
+  <capacityServings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</capacityServings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Restaurant_Bakers">
+  <rdf:type rdf:resource="#RestaurantAgent"/>
+  <represents rdf:resource="#Gulberg_Bakers"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Gulberg_Bakers">
+  <rdf:type rdf:resource="#BakeryShop"/>
+  <locatedIn rdf:resource="#Gulberg"/>
+  <rdf:type rdf:resource="#ActiveDonor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Restaurant_Hotel">
+  <rdf:type rdf:resource="#RestaurantAgent"/>
+  <represents rdf:resource="#Grand_Royal_Hotel"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Grand_Royal_Hotel">
+  <rdf:type rdf:resource="#Hotel"/>
+  <locatedIn rdf:resource="#DHA"/>
+  <rdf:type rdf:resource="#ActiveDonor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Agent_Restaurant_Karahi">
+  <rdf:type rdf:resource="#RestaurantAgent"/>
+  <represents rdf:resource="#Lahori_Karahi_House"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lahori_Karahi_House">
+  <rdf:type rdf:resource="#Restaurant"/>
+  <locatedIn rdf:resource="#Gulberg"/>
+  <rdf:type rdf:resource="#ActiveDonor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Model_Town">
+  <rdf:type rdf:resource="#Area"/>
+  <partOf rdf:resource="#Lahore"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ContainsNuts">
+  <rdf:type rdf:resource="#DietaryTag"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Gulberg">
+  <rdf:type rdf:resource="#Area"/>
+  <partOf rdf:resource="#Lahore"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bike_02">
+  <rdf:type rdf:resource="#Bike"/>
+  <capacityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</capacityKg>
+  <isRefrigerated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</isRefrigerated>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DHA">
+  <rdf:type rdf:resource="#Area"/>
+  <partOf rdf:resource="#Lahore"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lahore">
+  <rdf:type rdf:resource="#City"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_001">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Biryani_01"/>
+  <donatedBy rdf:resource="#Lahori_Karahi_House"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <candidateReceiver rdf:resource="#Roshni_Welfare_NGO"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Biryani_01">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_002">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Daal_02"/>
+  <donatedBy rdf:resource="#Jasmine_Marquee"/>
+  <rdf:type rdf:resource="#UrgentDonation"/>
+  <candidateReceiver rdf:resource="#Panah_Shelter"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Daal_02">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#NearExpiryFood"/>
+  <hasCondition rdf:resource="#NearExpiry"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_003">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Bread_03"/>
+  <donatedBy rdf:resource="#Gulberg_Bakers"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <candidateReceiver rdf:resource="#Roshni_Welfare_NGO"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Bread_03">
+  <rdf:type rdf:resource="#BakeryItem"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Bakery"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_004">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Cake_04"/>
+  <donatedBy rdf:resource="#Gulberg_Bakers"/>
+  <rdf:type rdf:resource="#RejectedDonation"/>
+  <notSuitableFor rdf:resource="#Sukoon_Old_Age_Home"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Cake_04">
+  <rdf:type rdf:resource="#BakeryItem"/>
+  <hasDietaryTag rdf:resource="#HighSugar"/>
+  <rdf:type rdf:resource="#ExpiredFood"/>
+  <hasCondition rdf:resource="#Expired"/>
+  <hasCategory rdf:resource="#Cat_Bakery"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-2</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">3.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_005">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Milk_05"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sukoon_Old_Age_Home"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Milk_05">
+  <rdf:type rdf:resource="#DairyProduct"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Dairy"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">80</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_006">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Apples_06"/>
+  <donatedBy rdf:resource="#Ali_Household"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sahara_Food_Bank_NGO"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Apples_06">
+  <rdf:type rdf:resource="#Fruit"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Raw"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">72</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">100</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_007">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Biscuits_07"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sukoon_Old_Age_Home"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Biscuits_07">
+  <rdf:type rdf:resource="#PackagedFood"/>
+  <hasDietaryTag rdf:resource="#SugarFree"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Packaged"/>
+  <hasPerishability rdf:resource="#NonPerishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">720</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Donation_008">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#Food_Pastry_08"/>
+  <donatedBy rdf:resource="#Gulberg_Bakers"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <candidateReceiver rdf:resource="#Roshni_Welfare_NGO"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+  <notSuitableFor rdf:resource="#Sukoon_Old_Age_Home"/>
+  <notSuitableFor rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Food_Pastry_08">
+  <rdf:type rdf:resource="#BakeryItem"/>
+  <hasDietaryTag rdf:resource="#ContainsNuts"/>
+  <hasDietaryTag rdf:resource="#HighSugar"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Bakery"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</hoursUntilExpiry>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</servings>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Vegetarian">
+  <rdf:type rdf:resource="#DietaryTag"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SugarFree">
+  <rdf:type rdf:resource="#DietaryTag"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HighSugar">
+  <rdf:type rdf:resource="#DietaryTag"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Johar_Town">
+  <rdf:type rdf:resource="#Area"/>
+  <partOf rdf:resource="#Lahore"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_001">
+  <rdf:type rdf:resource="#DairyProduct"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Dairy"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.3</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_001">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_001"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sukoon_Old_Age_Home"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Sukoon_Old_Age_Home"/>
+  <deliveredBy rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_002">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#NearExpiryFood"/>
+  <hasCondition rdf:resource="#NearExpiry"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">8.9</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">36</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_002">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_002"/>
+  <donatedBy rdf:resource="#Lahori_Karahi_House"/>
+  <rdf:type rdf:resource="#UrgentDonation"/>
+  <candidateReceiver rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <candidateReceiver rdf:resource="#Roshni_Welfare_NGO"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <deliveredBy rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_003">
+  <rdf:type rdf:resource="#PackagedFood"/>
+  <hasDietaryTag rdf:resource="#SugarFree"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Packaged"/>
+  <hasPerishability rdf:resource="#NonPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.9</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_003">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_003"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sukoon_Old_Age_Home"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+  <assignedTo rdf:resource="#Sukoon_Old_Age_Home"/>
+  <deliveredBy rdf:resource="#Bike_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_004">
+  <rdf:type rdf:resource="#BakeryItem"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#ExpiredFood"/>
+  <hasCondition rdf:resource="#Expired"/>
+  <hasCategory rdf:resource="#Cat_Bakery"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.9</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-3</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_004">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_004"/>
+  <donatedBy rdf:resource="#Gulberg_Bakers"/>
+  <rdf:type rdf:resource="#RejectedDonation"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_005">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#NearExpiryFood"/>
+  <hasCondition rdf:resource="#NearExpiry"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.4</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">90</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_005">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_005"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#UrgentDonation"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Panah_Shelter"/>
+  <deliveredBy rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_006">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.7</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_006">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_006"/>
+  <donatedBy rdf:resource="#Lahori_Karahi_House"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <candidateReceiver rdf:resource="#Roshni_Welfare_NGO"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Roshni_Welfare_NGO"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_007">
+  <rdf:type rdf:resource="#Fruit"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Raw"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">14.9</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">82</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_007">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_007"/>
+  <donatedBy rdf:resource="#Ali_Household"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sahara_Food_Bank_NGO"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+  <assignedTo rdf:resource="#Sahara_Food_Bank_NGO"/>
+  <deliveredBy rdf:resource="#Bike_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_008">
+  <rdf:type rdf:resource="#DairyProduct"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Dairy"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">6.8</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">27</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_008">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_008"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sukoon_Old_Age_Home"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Sukoon_Old_Age_Home"/>
+  <deliveredBy rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_009">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#ExpiredFood"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <hasCondition rdf:resource="#Expired"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.2</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_009">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_009"/>
+  <donatedBy rdf:resource="#Lahori_Karahi_House"/>
+  <rdf:type rdf:resource="#RejectedDonation"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_010">
+  <rdf:type rdf:resource="#PackagedFood"/>
+  <hasDietaryTag rdf:resource="#HighSugar"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Packaged"/>
+  <hasPerishability rdf:resource="#NonPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.6</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">300</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_010">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_010"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Sukoon_Old_Age_Home"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+  <notSuitableFor rdf:resource="#Sukoon_Old_Age_Home"/>
+  <assignedTo rdf:resource="#Sahara_Food_Bank_NGO"/>
+  <deliveredBy rdf:resource="#Bike_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_011">
+  <rdf:type rdf:resource="#BakeryItem"/>
+  <hasDietaryTag rdf:resource="#ContainsNuts"/>
+  <hasDietaryTag rdf:resource="#Vegetarian"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Bakery"/>
+  <hasPerishability rdf:resource="#Perishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2.5</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_011">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_011"/>
+  <donatedBy rdf:resource="#Gulberg_Bakers"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <candidateReceiver rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <candidateReceiver rdf:resource="#Roshni_Welfare_NGO"/>
+  <suitableVehicle rdf:resource="#Bike_01"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <suitableVehicle rdf:resource="#Van_01"/>
+  <suitableVehicle rdf:resource="#Bike_02"/>
+  <notSuitableFor rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <assignedTo rdf:resource="#Roshni_Welfare_NGO"/>
+  <deliveredBy rdf:resource="#Bike_01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_012">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#NearExpiryFood"/>
+  <hasCondition rdf:resource="#NearExpiry"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">44.9</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">180</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_012">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_012"/>
+  <donatedBy rdf:resource="#Jasmine_Marquee"/>
+  <rdf:type rdf:resource="#UrgentDonation"/>
+  <candidateReceiver rdf:resource="#Panah_Shelter"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Panah_Shelter"/>
+  <deliveredBy rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_013">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <rdf:type rdf:resource="#SafeFood"/>
+  <hasCondition rdf:resource="#Safe"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.5</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">46</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_013">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_013"/>
+  <donatedBy rdf:resource="#Grand_Royal_Hotel"/>
+  <rdf:type rdf:resource="#EligibleDonation"/>
+  <suitableVehicle rdf:resource="#RefVan_01"/>
+  <assignedTo rdf:resource="#Bachon_Ka_Ghar_Orphanage"/>
+  <deliveredBy rdf:resource="#RefVan_01"/>
+  <needsRefrigeration rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</needsRefrigeration>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimFood_014">
+  <rdf:type rdf:resource="#CookedFood"/>
+  <hasDietaryTag rdf:resource="#Halal"/>
+  <rdf:type rdf:resource="#ExpiredFood"/>
+  <rdf:type rdf:resource="#HalalFood"/>
+  <hasCondition rdf:resource="#Expired"/>
+  <hasCategory rdf:resource="#Cat_Cooked"/>
+  <hasPerishability rdf:resource="#HighlyPerishable"/>
+  <quantityKg rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.3</quantityKg>
+  <servings rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</servings>
+  <hoursUntilExpiry rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">-1</hoursUntilExpiry>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SimDonation_014">
+  <rdf:type rdf:resource="#Donation"/>
+  <containsFood rdf:resource="#SimFood_014"/>
+  <donatedBy rdf:resource="#Lahori_Karahi_House"/>
+  <rdf:type rdf:resource="#RejectedDonation"/>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="#d"/>
+
+<swrl:Variable rdf:about="#f"/>
+
+<swrl:Variable rdf:about="#q"/>
+
+<swrl:Variable rdf:about="#v"/>
+
+<swrl:Variable rdf:about="#c"/>
+
+<swrl:Variable rdf:about="#t"/>
+
+<swrl:Variable rdf:about="#r"/>
+
+<swrl:Variable rdf:about="#x"/>
+
+<swrl:Variable rdf:about="#a"/>
+
+<swrl:Variable rdf:about="#h"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Food"/>
+          <swrl:argument1 rdf:resource="#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hoursUntilExpiry"/>
+              <swrl:argument1 rdf:resource="#f"/>
+              <swrl:argument2 rdf:resource="#h"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:List>
+                      <rdf:first rdf:resource="#h"/>
+                      <rdf:rest>
+                        <rdf:List>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</rdf:first>
+                        </rdf:List>
+                      </rdf:rest>
+                    </rdf:List>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasCondition"/>
+          <swrl:argument1 rdf:resource="#f"/>
+          <swrl:argument2 rdf:resource="#Expired"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R1</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Food"/>
+          <swrl:argument1 rdf:resource="#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hoursUntilExpiry"/>
+              <swrl:argument1 rdf:resource="#f"/>
+              <swrl:argument2 rdf:resource="#h"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThanOrEqual"/>
+                  <swrl:arguments>
+                    <rdf:List>
+                      <rdf:first rdf:resource="#h"/>
+                      <rdf:rest>
+                        <rdf:List>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rdf:first>
+                        </rdf:List>
+                      </rdf:rest>
+                    </rdf:List>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasCondition"/>
+          <swrl:argument1 rdf:resource="#f"/>
+          <swrl:argument2 rdf:resource="#Safe"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R3</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Food"/>
+          <swrl:argument1 rdf:resource="#f"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:DatavaluedPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#hoursUntilExpiry"/>
+              <swrl:argument1 rdf:resource="#f"/>
+              <swrl:argument2 rdf:resource="#h"/>
+            </swrl:DatavaluedPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:BuiltinAtom>
+                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#greaterThan"/>
+                  <swrl:arguments>
+                    <rdf:List>
+                      <rdf:first rdf:resource="#h"/>
+                      <rdf:rest>
+                        <rdf:List>
+                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                          <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</rdf:first>
+                        </rdf:List>
+                      </rdf:rest>
+                    </rdf:List>
+                  </swrl:arguments>
+                </swrl:BuiltinAtom>
+              </rdf:first>
+              <rdf:rest>
+                <swrl:AtomList>
+                  <rdf:first>
+                    <swrl:BuiltinAtom>
+                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThan"/>
+                      <swrl:arguments>
+                        <rdf:List>
+                          <rdf:first rdf:resource="#h"/>
+                          <rdf:rest>
+                            <rdf:List>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                              <rdf:first rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</rdf:first>
+                            </rdf:List>
+                          </rdf:rest>
+                        </rdf:List>
+                      </swrl:arguments>
+                    </swrl:BuiltinAtom>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </swrl:AtomList>
+              </rdf:rest>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasCondition"/>
+          <swrl:argument1 rdf:resource="#f"/>
+          <swrl:argument2 rdf:resource="#NearExpiry"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R2</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EligibleDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasPerishability"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#HighlyPerishable"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:DatavaluedPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#needsRefrigeration"/>
+          <swrl:argument1 rdf:resource="#d"/>
+          <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+        </swrl:DatavaluedPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R9</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EligibleDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasCategory"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#c"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <swrl:AtomList>
+                  <rdf:first>
+                    <swrl:IndividualPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#donatedBy"/>
+                      <swrl:argument1 rdf:resource="#d"/>
+                      <swrl:argument2 rdf:resource="#x"/>
+                    </swrl:IndividualPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <swrl:AtomList>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#locatedIn"/>
+                          <swrl:argument1 rdf:resource="#x"/>
+                          <swrl:argument2 rdf:resource="#a"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <swrl:AtomList>
+                          <rdf:first>
+                            <swrl:ClassAtom>
+                              <swrl:classPredicate rdf:resource="#Receiver"/>
+                              <swrl:argument1 rdf:resource="#r"/>
+                            </swrl:ClassAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <swrl:AtomList>
+                              <rdf:first>
+                                <swrl:IndividualPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#requiresCategory"/>
+                                  <swrl:argument1 rdf:resource="#r"/>
+                                  <swrl:argument2 rdf:resource="#c"/>
+                                </swrl:IndividualPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <swrl:AtomList>
+                                  <rdf:first>
+                                    <swrl:IndividualPropertyAtom>
+                                      <swrl:propertyPredicate rdf:resource="#locatedIn"/>
+                                      <swrl:argument1 rdf:resource="#r"/>
+                                      <swrl:argument2 rdf:resource="#a"/>
+                                    </swrl:IndividualPropertyAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </swrl:AtomList>
+                              </rdf:rest>
+                            </swrl:AtomList>
+                          </rdf:rest>
+                        </swrl:AtomList>
+                      </rdf:rest>
+                    </swrl:AtomList>
+                  </rdf:rest>
+                </swrl:AtomList>
+              </rdf:rest>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#candidateReceiver"/>
+          <swrl:argument1 rdf:resource="#d"/>
+          <swrl:argument2 rdf:resource="#r"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R7</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Donation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasCondition"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#Safe"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EligibleDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R5</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Donation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasCondition"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#NearExpiry"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#UrgentDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R6</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Donation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasCondition"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#Expired"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#RejectedDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R4</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#Donation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasDietaryTag"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#t"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <swrl:AtomList>
+                  <rdf:first>
+                    <swrl:ClassAtom>
+                      <swrl:classPredicate rdf:resource="#Receiver"/>
+                      <swrl:argument1 rdf:resource="#r"/>
+                    </swrl:ClassAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <swrl:AtomList>
+                      <rdf:first>
+                        <swrl:IndividualPropertyAtom>
+                          <swrl:propertyPredicate rdf:resource="#avoidsDietaryTag"/>
+                          <swrl:argument1 rdf:resource="#r"/>
+                          <swrl:argument2 rdf:resource="#t"/>
+                        </swrl:IndividualPropertyAtom>
+                      </rdf:first>
+                      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                    </swrl:AtomList>
+                  </rdf:rest>
+                </swrl:AtomList>
+              </rdf:rest>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#notSuitableFor"/>
+          <swrl:argument1 rdf:resource="#d"/>
+          <swrl:argument2 rdf:resource="#r"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R8</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EligibleDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasPerishability"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#Perishable"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <swrl:AtomList>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#quantityKg"/>
+                      <swrl:argument1 rdf:resource="#f"/>
+                      <swrl:argument2 rdf:resource="#q"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <swrl:AtomList>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#DeliveryVehicle"/>
+                          <swrl:argument1 rdf:resource="#v"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <swrl:AtomList>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#capacityKg"/>
+                              <swrl:argument1 rdf:resource="#v"/>
+                              <swrl:argument2 rdf:resource="#c"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <swrl:AtomList>
+                              <rdf:first>
+                                <swrl:BuiltinAtom>
+                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                                  <swrl:arguments>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="#q"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="#c"/>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </swrl:arguments>
+                                </swrl:BuiltinAtom>
+                              </rdf:first>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </swrl:AtomList>
+                          </rdf:rest>
+                        </swrl:AtomList>
+                      </rdf:rest>
+                    </swrl:AtomList>
+                  </rdf:rest>
+                </swrl:AtomList>
+              </rdf:rest>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#suitableVehicle"/>
+          <swrl:argument1 rdf:resource="#d"/>
+          <swrl:argument2 rdf:resource="#v"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R11</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EligibleDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasPerishability"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#NonPerishable"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <swrl:AtomList>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#quantityKg"/>
+                      <swrl:argument1 rdf:resource="#f"/>
+                      <swrl:argument2 rdf:resource="#q"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <swrl:AtomList>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#DeliveryVehicle"/>
+                          <swrl:argument1 rdf:resource="#v"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <swrl:AtomList>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#capacityKg"/>
+                              <swrl:argument1 rdf:resource="#v"/>
+                              <swrl:argument2 rdf:resource="#c"/>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <swrl:AtomList>
+                              <rdf:first>
+                                <swrl:BuiltinAtom>
+                                  <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                                  <swrl:arguments>
+                                    <rdf:Description>
+                                      <rdf:first rdf:resource="#q"/>
+                                      <rdf:rest>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="#c"/>
+                                          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                        </rdf:Description>
+                                      </rdf:rest>
+                                    </rdf:Description>
+                                  </swrl:arguments>
+                                </swrl:BuiltinAtom>
+                              </rdf:first>
+                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </swrl:AtomList>
+                          </rdf:rest>
+                        </swrl:AtomList>
+                      </rdf:rest>
+                    </swrl:AtomList>
+                  </rdf:rest>
+                </swrl:AtomList>
+              </rdf:rest>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#suitableVehicle"/>
+          <swrl:argument1 rdf:resource="#d"/>
+          <swrl:argument2 rdf:resource="#v"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R12</rdfs:label>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#EligibleDonation"/>
+          <swrl:argument1 rdf:resource="#d"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <swrl:AtomList>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#containsFood"/>
+              <swrl:argument1 rdf:resource="#d"/>
+              <swrl:argument2 rdf:resource="#f"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <swrl:AtomList>
+              <rdf:first>
+                <swrl:IndividualPropertyAtom>
+                  <swrl:propertyPredicate rdf:resource="#hasPerishability"/>
+                  <swrl:argument1 rdf:resource="#f"/>
+                  <swrl:argument2 rdf:resource="#HighlyPerishable"/>
+                </swrl:IndividualPropertyAtom>
+              </rdf:first>
+              <rdf:rest>
+                <swrl:AtomList>
+                  <rdf:first>
+                    <swrl:DatavaluedPropertyAtom>
+                      <swrl:propertyPredicate rdf:resource="#quantityKg"/>
+                      <swrl:argument1 rdf:resource="#f"/>
+                      <swrl:argument2 rdf:resource="#q"/>
+                    </swrl:DatavaluedPropertyAtom>
+                  </rdf:first>
+                  <rdf:rest>
+                    <swrl:AtomList>
+                      <rdf:first>
+                        <swrl:ClassAtom>
+                          <swrl:classPredicate rdf:resource="#DeliveryVehicle"/>
+                          <swrl:argument1 rdf:resource="#v"/>
+                        </swrl:ClassAtom>
+                      </rdf:first>
+                      <rdf:rest>
+                        <swrl:AtomList>
+                          <rdf:first>
+                            <swrl:DatavaluedPropertyAtom>
+                              <swrl:propertyPredicate rdf:resource="#isRefrigerated"/>
+                              <swrl:argument1 rdf:resource="#v"/>
+                              <swrl:argument2 rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl:argument2>
+                            </swrl:DatavaluedPropertyAtom>
+                          </rdf:first>
+                          <rdf:rest>
+                            <swrl:AtomList>
+                              <rdf:first>
+                                <swrl:DatavaluedPropertyAtom>
+                                  <swrl:propertyPredicate rdf:resource="#capacityKg"/>
+                                  <swrl:argument1 rdf:resource="#v"/>
+                                  <swrl:argument2 rdf:resource="#c"/>
+                                </swrl:DatavaluedPropertyAtom>
+                              </rdf:first>
+                              <rdf:rest>
+                                <swrl:AtomList>
+                                  <rdf:first>
+                                    <swrl:BuiltinAtom>
+                                      <swrl:builtin rdf:resource="http://www.w3.org/2003/11/swrlb#lessThanOrEqual"/>
+                                      <swrl:arguments>
+                                        <rdf:Description>
+                                          <rdf:first rdf:resource="#q"/>
+                                          <rdf:rest>
+                                            <rdf:Description>
+                                              <rdf:first rdf:resource="#c"/>
+                                              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                            </rdf:Description>
+                                          </rdf:rest>
+                                        </rdf:Description>
+                                      </swrl:arguments>
+                                    </swrl:BuiltinAtom>
+                                  </rdf:first>
+                                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                </swrl:AtomList>
+                              </rdf:rest>
+                            </swrl:AtomList>
+                          </rdf:rest>
+                        </swrl:AtomList>
+                      </rdf:rest>
+                    </swrl:AtomList>
+                  </rdf:rest>
+                </swrl:AtomList>
+              </rdf:rest>
+            </swrl:AtomList>
+          </rdf:rest>
+        </swrl:AtomList>
+      </rdf:rest>
+    </swrl:AtomList>
+  </swrl:body>
+  <swrl:head>
+    <swrl:AtomList>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#suitableVehicle"/>
+          <swrl:argument1 rdf:resource="#d"/>
+          <swrl:argument2 rdf:resource="#v"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </swrl:AtomList>
+  </swrl:head>
+  <swrl2:isRuleEnabled rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</swrl2:isRuleEnabled>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string"></rdfs:comment>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R10</rdfs:label>
+</swrl:Imp>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#HighlyPerishable"/>
+    <rdf:Description rdf:about="#NonPerishable"/>
+    <rdf:Description rdf:about="#Perishable"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Expired"/>
+    <rdf:Description rdf:about="#NearExpiry"/>
+    <rdf:Description rdf:about="#Safe"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#DHA"/>
+    <rdf:Description rdf:about="#Gulberg"/>
+    <rdf:Description rdf:about="#Johar_Town"/>
+    <rdf:Description rdf:about="#Model_Town"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#ContainsNuts"/>
+    <rdf:Description rdf:about="#Halal"/>
+    <rdf:Description rdf:about="#HighSugar"/>
+    <rdf:Description rdf:about="#SugarFree"/>
+    <rdf:Description rdf:about="#Vegetarian"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDifferent>
+  <owl:distinctMembers rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Cat_Bakery"/>
+    <rdf:Description rdf:about="#Cat_Cooked"/>
+    <rdf:Description rdf:about="#Cat_Dairy"/>
+    <rdf:Description rdf:about="#Cat_Packaged"/>
+    <rdf:Description rdf:about="#Cat_Raw"/>
+  </owl:distinctMembers>
+</owl:AllDifferent>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#NGO"/>
+    <rdf:Description rdf:about="#OldAgeHome"/>
+    <rdf:Description rdf:about="#Orphanage"/>
+    <rdf:Description rdf:about="#Shelter"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#DeliveryVehicle"/>
+    <rdf:Description rdf:about="#Donation"/>
+    <rdf:Description rdf:about="#Food"/>
+    <rdf:Description rdf:about="#Location"/>
+    <rdf:Description rdf:about="#SoftwareAgent"/>
+    <rdf:Description rdf:about="#Stakeholder"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Bike"/>
+    <rdf:Description rdf:about="#RefrigeratedVan"/>
+    <rdf:Description rdf:about="#Van"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#BakeryShop"/>
+    <rdf:Description rdf:about="#Hotel"/>
+    <rdf:Description rdf:about="#Restaurant"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#BakeryItem"/>
+    <rdf:Description rdf:about="#CookedFood"/>
+    <rdf:Description rdf:about="#DairyProduct"/>
+    <rdf:Description rdf:about="#PackagedFood"/>
+    <rdf:Description rdf:about="#RawFood"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>
